@@ -10,11 +10,14 @@ resource "aws_cloudwatch_metric_alarm" "httpcode_target_5xx_count" {
   alarm_description   = "Average API 5XX target group error code count is too high"
   alarm_actions       = var.actions_alarm
   ok_actions          = var.actions_ok
+  treat_missing_data  = "notBreaching"
 
   dimensions = {
     "TargetGroup"  = var.target_group_id
     "LoadBalancer" = var.load_balancer_id
   }
+
+  tags = var.tags
 }
 
 resource "aws_cloudwatch_metric_alarm" "httpcode_lb_5xx_count" {
@@ -29,10 +32,13 @@ resource "aws_cloudwatch_metric_alarm" "httpcode_lb_5xx_count" {
   alarm_description   = "Average API 5XX load balancer error code count is too high"
   alarm_actions       = var.actions_alarm
   ok_actions          = var.actions_ok
+  treat_missing_data  = "notBreaching" 
 
   dimensions = {
     "LoadBalancer" = var.load_balancer_id
   }
+
+  tags = var.tags
 }
 
 resource "aws_cloudwatch_metric_alarm" "target_response_time_average" {
@@ -52,6 +58,8 @@ resource "aws_cloudwatch_metric_alarm" "target_response_time_average" {
     "TargetGroup"  = var.target_group_id
     "LoadBalancer" = var.load_balancer_id
   }
+
+  tags = var.tags
 }
 
 resource "aws_cloudwatch_metric_alarm" "unhealthy_hosts" {
@@ -71,6 +79,8 @@ resource "aws_cloudwatch_metric_alarm" "unhealthy_hosts" {
     "TargetGroup"  = var.target_group_id
     "LoadBalancer" = var.load_balancer_id
   }
+
+  tags = var.tags
 }
 
 resource "aws_cloudwatch_metric_alarm" "healthy_hosts" {
@@ -90,4 +100,6 @@ resource "aws_cloudwatch_metric_alarm" "healthy_hosts" {
     "TargetGroup"  = var.target_group_id
     "LoadBalancer" = var.load_balancer_id
   }
+
+  tags = var.tags
 }
